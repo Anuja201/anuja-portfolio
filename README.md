@@ -1,4 +1,4 @@
-# AnujaVerse ✦
+# Anuja.dev ✦
 
 ### A digital space for creativity, technology, and innovation.
 

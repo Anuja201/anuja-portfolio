@@ -1,0 +1,431 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(:root:not(.light) *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+
+:root {
+  color-scheme: dark;
+
+  --background: #080808;
+  --foreground: #ffffff;
+
+  --card: #111111;
+  --card-foreground: #ffffff;
+
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+
+  --primary: #ffffff;
+  --primary-foreground: #080808;
+
+  --secondary: #222222;
+  --secondary-foreground: #ffffff;
+
+  --muted: #202020;
+  --muted-foreground: #aaaaaa;
+
+  --accent: #242424;
+  --accent-foreground: #ffffff;
+
+  --destructive: #f87171;
+
+  --border: rgb(255 255 255 / 0.13);
+  --input: rgb(255 255 255 / 0.2);
+  --ring: #ff2ca8;
+
+  --brand: #ff2ca8;
+  --brand-strong: #a52cff;
+  --brand-soft: #ff75ca;
+  --brand-foreground: #ffffff;
+
+  --radius: 0.8rem;
+}
+
+
+
+@layer base {
+  body {
+    background: #080808 !important;
+    color: #ffffff;
+  }
+
+  main,
+  section,
+  footer {
+    background-color: #080808;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--brand-soft), var(--brand) 45%, var(--brand-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface {
+  background-color: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* @layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+    background-image: radial-gradient(color-mix(in oklab, var(--brand) 14%, transparent) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+} */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.quote-divider {
+  background: linear-gradient(
+    105deg,
+    #e13aa8 0%,
+    #bd35ce 55%,
+    #982cff 100%
+  );
+  color: #ffffff;
+}
+
+.quote-divider p,
+.quote-divider span {
+  color: #ffffff;
+}
+
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about-section {
+  position: relative;
+  background: #090909;
+  color: #ffffff;
+  padding: 100px 0 120px;
+}
+
+.about-container {
+  width: min(100% - 48px, 1150px);
+  margin-inline: auto;
+}
+
+.about-logo {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
+  color: #ec4899;
+}
+
+.about-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.about-name {
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin-bottom: 54px;
+}
+
+.about-name span {
+  background: linear-gradient(120deg, #ec4899, #a855f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.7fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.about-philosophy {
+  font-family: Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #c9b6d2;
+}
+
+.about-description {
+  max-width: 700px;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #c4c4c4;
+  white-space: pre-line;
+}
+
+.about-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.about-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+  border: 1.5px solid #c026d3;
+  border-radius: 9px;
+  transition: transform 0.3s ease,
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.about-social-link:hover {
+  transform: translateY(-5px);
+  background: rgb(192 38 211 / 12%);
+  box-shadow: 0 0 20px rgb(192 38 211 / 25%);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 75px 0 90px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 35px;
+  }
+
+  .about-name {
+    margin-bottom: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .about-container {
+    width: calc(100% - 40px);
+  }
+
+  .about-section {
+    padding: 60px 0 75px;
+  }
+
+  .about-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .about-name {
+    font-size: 2.5rem;
+    margin-bottom: 38px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-philosophy {
+    font-size: 1.45rem;
+  }
+
+  .about-description {
+    font-size: 0.96rem;
+    line-height: 1.8;
+  }
+
+  .about-socials {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .about-social-link {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-social-link {
+    transition: none;
+  }
+
+  .about-social-link:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   QUOTE DIVIDER
+======================================== */
+
+.quote-divider {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    #f466c7 0%,
+    #f068f7 52%,
+    #b05ffb 100%
+  );
+  color: #131212;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.quote-divider p,
+.quote-divider span,
+.quote-divider blockquote {
+  color: #1b1a1a;
+}
+
+/* Small top label */
+.quote-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  opacity: 0.9;
+}
+
+/* Large decorative quotation mark */
+.quote-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 0.8;
+  opacity: 0.75;
+}
+
+/* Main quote */
+.quote-heading {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* Subtitle */
+.quote-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Description */
+.quote-description {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  opacity: 0.9;
+  text-wrap: pretty;
+}
+
+/* Bottom caption */
+.quote-footer {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  opacity: 0.95;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .quote-mark {
+    font-size: 3.5rem;
+  }
+
+  .quote-heading {
+    font-size: 1.8rem;
+  }
+
+  .quote-description {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    padding-inline: 8px;
+  }
+
+  .quote-footer {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-divider * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

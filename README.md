@@ -12,7 +12,7 @@ Built to showcase my work, experiments, and continuous journey in technology.
 
 Discover my work, explore what I build, and follow my journey.
 
-**[Visit My Portfolio](YOUR_VERCEL_URL)**
+**[Visit My Portfolio](https://anuja-portfolio-chi.vercel.app/)**
 
 ---
 
